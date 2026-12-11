@@ -23,6 +23,10 @@
     This selector picks the body tag, so these styles apply to the whole visible page. Text settings placed here are passed down (inherited) to everything inside.
     */
 body {
+  /* Stack the page sections and fill the screen height. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   /*
     font-family picks the typeface (style of letters). The browser tries Arial first, then Helvetica, then any plain sans-serif  font. Sans-serif means letters without little feet on the ends.
     */
@@ -53,6 +57,9 @@ body {
     */
   background-color: #f7f5f0;
 } /* END of the body rule.*/
+main {
+  flex: 1;
+}
 
 /*
     The commas make a group selector: these styles apply to h1, h2, h3, so we write the rule once instead of three times.
@@ -197,7 +204,7 @@ h3 {
 .hero {
   /* Two layers separated by a comma: a see-through black layer on top, the the photo. 0.45 means about half dark, so the white text stays readable. */
   background-image:
-    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
     url(https://picsum.photos/id/534/4000/3000);
 
   /* Photo fills the whole banner; edges may be trimmed. */
@@ -411,3 +418,33 @@ border: 2px solid #blue;
 padding: 10px;
 }
 */
+/* Show the packages side by side when there is room for both. */
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+
+/* Stack the packages on smaller screens. */
+@media (max-width: 600px) {
+  .package-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Give the patio photo space between the story and the planning section. */
+.story-photo {
+  margin: 20px 0;
+}
+
+/* Keep the photo the width of the story card with a wide, centered crop. */
+.story-photo img {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.story-photo figcaption {
+  margin-top: 6px;
+  font-size: 14px;
+}
