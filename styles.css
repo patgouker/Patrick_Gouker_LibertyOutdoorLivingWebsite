@@ -1,0 +1,413 @@
+/*
+ The star (*) is called the universal selector. A selector is a part before the curly brace that picks which parts of the page to style. The star picks every element. We use it to wipe out the browser's built-in spacing so we start from a clean slate.
+ */
+
+* {
+  /* 
+    margin is the empty space OUTSIDE and the element's edge, pushing neighbors away. 0 removes the browser's default outside space. Every line ends with a semicolon (;), like a period at the end of a sentence.
+    */
+  margin: 0;
+
+  /*
+    padding is the empty space inside an element's edge, between the edge and the content. 0 removes the default inside space.
+    */
+  padding: 0;
+
+  /*
+  Every element is a box. This line says "when i set a width, include the padding and border in that width." It stops boxes from getting mysteriously wider than we asked.
+  */
+  box-sizing: border-box;
+} /* END of the rule. The closing curly braze ends every CSS rule. */
+
+/*
+    This selector picks the body tag, so these styles apply to the whole visible page. Text settings placed here are passed down (inherited) to everything inside.
+    */
+body {
+  /*
+    font-family picks the typeface (style of letters). The browser tries Arial first, then Helvetica, then any plain sans-serif  font. Sans-serif means letters without little feet on the ends.
+    */
+  font-family: Arial, Helvetica, Sans-Serif;
+
+  /*
+    font-size sets how big the letters are.
+    px means pixels, the tiny dots that make up a screen.
+    16px is the normal reading size.
+    */
+  font-size: 16px;
+
+  /*
+    line-height sets the space between lines of text.
+    1.6 means 1.6 times the letter size, which makes paragraphs easier to read.
+    */
+  line-height: 1.6;
+
+  /*
+    color sets the TEXT color. (#rrggbb / #RedRedGreenGreenBlueBlue OR #rgb / #RedGreenBlue) #333333 is a hex code, a six-character color code.
+    #000000 is black and #ffffff is white; #333333 is a soft dark gray that is easier on the eyes than pure black.
+    */
+  color: #333;
+
+  /*
+    background-color fills the space behind the content.
+    #f7f5f0 is a warm off-white, like light sand.
+    */
+  background-color: #f7f5f0;
+} /* END of the body rule.*/
+
+/*
+    The commas make a group selector: these styles apply to h1, h2, h3, so we write the rule once instead of three times.
+    */
+h1,
+h2,
+h3 {
+  /*
+    Headings get different typefaces (styles of letters).
+    Georgia is a serif font (letters with little feet).
+    Font names need quotation marks.
+    */
+  font-family: Georgia, "Times New Roman", serif;
+
+  /*
+    A dark forest green for all headings, to match an outdoor store.
+    */
+  color: #2f4f2f;
+} /* END of the headings rule. */
+
+/*
+    A dot (.) in front of a name means "find every element with the class."
+    This picks <header class="site-header">.
+    */
+.site-header {
+  /*
+  Two numbers for padding means: 16px of inside space on the top and bottom, and 32px on the left and right.
+  */
+  padding: 16px 32px;
+
+  /*
+  Forest-green background for the header strip.
+  */
+  background-color: #2f4f2f;
+  /*
+  text-align lines up the text and links inside the header. center puts them in the middle.
+  */
+  text-align: center;
+} /* END of the header rule. */
+
+/*
+  Picks the link with class="logo"
+  */
+.logo {
+  /*
+  display controls how a box sits on the page. Links are "inline" meaning they flow inside a line of text like a word.
+  inline-block keeps it in line but lets us give it size and spacing like a box.
+  */
+  display: inline-block;
+
+  /* White text, so it stands out on the green. */
+  color: #fff;
+
+  /* Bigger letters than the normal 16px */
+  font-size: 22px;
+
+  /* font-weight sets how thick the letters are.
+  bold makes them thick. */
+  font-weight: bold;
+
+  /* text-decoration controls line on text.
+  Links are underlined by default; none removes the underline. */
+  text-decoration: none;
+} /* END of the logo rule. */
+
+/* Picks the menu list, <ul class="nav-links">. */
+.nav-links {
+  /* list-style controls the bullet in front of each list item none hides the bullets, because a menu does not need dots. */
+  list-style: none;
+
+  /* A little outside space above the menu so it is not glued to the logo. */
+  margin-top: 8px;
+} /* END of the menu list rule. */
+
+/* The space between the two names means "inside." This picks every li that lives inside the nav-links list. This is called and descendant selector. */
+.nav-links li {
+  /* List items normally stack one-under-another (each starts a new line). inline-block lines them up side by side, like words in a sentence. */
+  display: inline-block;
+
+  /* 0 outside space on top and bottom, 8px on the left and right, so the links do not touch. */
+  margin: 0 8px;
+} /* END of the menu items rule. */
+
+/* Picks every link or anchor link inside the menu list. */
+.nav-links a {
+  /* White link text */
+  color: #fff;
+
+  /* Remove the underline */
+  text-decoration: none;
+
+  /* inside space around each link's words, which also makes it easier to click. */
+  padding: 6px 10px;
+} /* END of the menu links rule. */
+
+/* :hover is a pseudo-class. A pseudo-class is a state that the browser applies automatically. This rule applies ONLY while the mouse is over a menu link. */
+.nav-links a:hover {
+  /* Shows an underline while hovering, so the visitor knows it is clickable. */
+  text-decoration: underline;
+} /* END of the hover rule. */
+
+/* No space between a and .active means "a link that ALSO has a class active." This picks the link for the page we are on. */
+.nav-links a.active {
+  /* A warm tan background to highlight the current page. */
+  background-color: #c8a165;
+
+  /* Near-black text so it is readable on the tan color. */
+  color: #1e1e1e;
+
+  /* border-radius rounds the corners. 4px is a small, soft curve. */
+  border-radius: 4px;
+} /* END of the current-page rule. */
+
+/* Picks the welcome banner, <section class="hero">. */
+.hero {
+  /* Lots of inside space: 80px top and bottom, 20px left and right. This is what makes the banner feel big. */
+  padding: 80px 20px;
+
+  /* Center the heading, paragraph, and button. */
+  text-align: center;
+
+  /* White text. */
+  color: #fff;
+
+  /* A medium green background. */
+  background-color: #3e6b48;
+} /* END of the hero rule. */
+
+/* The h1 that lives inside the hero. This rule is more specific than "h1, h2, h3", so it wins. */
+.hero h1 {
+  /* White heading instead of the green we gave the headings earlier. */
+  color: #fff;
+
+  /* A bigger font size for the heading. */
+  font-size: 40px;
+
+  /* 12px of outside space under the heading, pushing the paragraph down a little. */
+  margin-bottom: 12px;
+} /* END of the hero heading rule. */
+
+/* We already styled .hero. The second rule for the same selector ADDS/Replaces to the first. If both set the same property, the one lower in the style sheet overrides the previous one. (the "cascade"). */
+.hero {
+  /* Two layers separated by a comma: a see-through black layer on top, the the photo. 0.45 means about half dark, so the white text stays readable. */
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url(https://picsum.photos/id/534/4000/3000);
+
+  /* Photo fills the whole banner; edges may be trimmed. */
+  background-size: cover;
+
+  /* Keeps the middle of the photo in view. */
+  background-position: center;
+} /* END of the new .hero rule */
+
+/* The paragraph inside the hero. */
+.hero p {
+  /* Slightly bigger text. */
+  font-size: 18px;
+
+  /* Space between the paragraph and button. */
+  margin-bottom: 24px;
+} /* END of the hero paragraph rule. */
+
+/* A reusable button look for anything with class="btn" */
+.btn {
+  /* Lets the link take padding on all sides like a box. */
+  display: inline-block;
+
+  /* Inside space: 12px top and bottom, 24px left and right. This makes the button shape. */
+  padding: 12px 24px;
+
+  /* Tan button color */
+  background-color: #c8a165;
+
+  /* Dark text */
+  color: #1e1e1e;
+
+  /* No underline */
+  text-decoration: none;
+
+  /* Bolded letters */
+  font-weight: bold;
+
+  /* Slightly rounded corners */
+  border-radius: 4px;
+} /* END of the button rule. */
+
+/* The button while the mouse is over it */
+.btn:hover {
+  /* A darker tan hover */
+  background-color: #b08a4f;
+}
+
+/* Every section with class="content", on every page */
+.content {
+  /* Limit the section to 960px so lines stay readable on wide screens. */
+  max-width: 960px;
+
+  /* Leave 40px above and below. Automatic side margins center the section. */
+  margin: 40px auto;
+
+  /* Keep text at least 20px from the sides of the section. */
+  padding: 0 20px;
+} /* END of the content rule. */
+
+/* Every h2 inside a content section */
+.content h2 {
+  /* 12px of space under each h2 */
+  margin-bottom: 12px;
+} /* END of the content heading rule. */
+
+/* Styles the bullet lists with class="feature-list". */
+.feature-list {
+  /* Read the margins clockwise from the top (Reads Top [16px] Right [0] Bottom [16px] Left [24px]). The 24px left margin leaves room for the list markers. */
+  margin: 16px 0 16px 24px;
+} /* END of the feature list rule. */
+
+/* Read from the right. Style a p (paragraph) only if the element is an h2 */
+h2 + p {
+  /* Both must share a parent. Only the p gets 18px text. */
+  font-size: 18px;
+} /* END of the combinator rule. */
+
+/* The > selects only li elements whose parent is the feature list. */
+.feature-list > li {
+  /* 6px of space under each bullet */
+  margin-bottom: 6px;
+} /* END of this rule */
+
+/* :first-child matches an item only when it is it's parent's first child. */
+.feature-list > li:first-child {
+  /* Makes the FIRST bullet bold */
+  font-weight: bold;
+} /* END of this rule. */
+
+/* Here # starts a selector. Find id="hours" in the HTML. This is the same section the site-hours link jumps to. */
+#hours {
+  /* Draws a line along the top edge. Red the three parts in order. 2px sets the thickness, solid makes one unbroken line and #c8a165 makes it tan. */
+  border-top: 2px solid #c8a165;
+
+  /* Leaves 24px inside the section between that line and the Store Hours heading. A top margin would add space above the line. */
+  padding-top: 24px;
+} /* END of id selectors (#hours) rule. */
+
+/* Styles the footer */
+.site-footer {
+  /* 40px of space above the footer */
+  margin-top: 40px;
+
+  /* 24px of inside space on all four sides. */
+  padding: 24px;
+
+  /* Centers the text. */
+  text-align: center;
+
+  /* Near-black background */
+  background-color: #1e1e1e;
+
+  /* Light gray text. */
+  color: #ddd;
+} /* END of the footer rule. */
+
+/* img styling */
+img {
+  /* Allow images to shrink to fit their content */
+  max-width: 100%;
+  /* Display images as blocks to remove the baseline gap below them. */
+  display: block;
+} /* END of the img rule. */
+
+/* The banner inside the pages. */
+.page-banner {
+  /* Add 48px of vertical padding and 20px on each side. */
+  padding: 48px 20px;
+  /* Centers the text */
+  text-align: center;
+  /* White text */
+  color: #fff;
+  /* A smooth blend from dark green to olive, running diagonal */
+  background: linear-gradient(135deg, #2f4f2f, #6b8e23);
+} /* END of the banner rule. */
+
+/* The banner heading */
+.page-banner h1 {
+  /* White, so it shows on the green background */
+  color: #fff;
+} /* END of this rule */
+
+/* The caption under the picture */
+figcaption {
+  /* Italicize the caption */
+  font-style: italic;
+
+  /* 16px of space under the caption, before the button */
+  margin-bottom: 16px;
+} /* END of the caption rule. */
+
+/* Match only button elements with the btn class */
+button.btn {
+  /* Remove the button's default border */
+  border: none;
+  /* Show a hand pointer over the button */
+  cursor: pointer;
+  /* Normal 16px text size */
+  font-size: 16px;
+} /* END of the button rule */
+
+/* Make the story (article) look like a card */
+article {
+  /* White box behind the article */
+  background-color: #fff;
+  /* Space inside the box */
+  padding: 20px;
+  /* Rounded corners */
+  border-radius: 8px;
+  /* A soft shadow */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 1.9);
+} /* END of the article rule */
+
+/* The price table styling */
+.price-table {
+  /* Let neighboring cells chare a single border */
+  border-collapse: collapse;
+  /* Centers the table on the page. */
+  margin: auto;
+} /* END of the table rule. */
+
+/* Apply the same spacing and borders to the header cells and data cells. */
+.price-table th,
+.price-table td {
+  /* A thin gray line around each cell: 1px, solid, light gray. */
+  border: 1px solid #ccc;
+  /* 10px of space inside each cell. */
+  padding: 10px;
+} /* END of the cell rule. */
+
+.price-content h2 {
+  margin: 40px auto;
+  max-width: 960px;
+  text-align: center;
+}
+
+/* The heading cells */
+.price-table thead th {
+  /* Forest-green background */
+  background-color: #2f4f2f;
+  /*White text */
+  color: #fff;
+} /* END of this rule */
+
+/* div selector
+.info-box p {
+
+border: 2px solid #blue;
+
+padding: 10px;
+}
+*/

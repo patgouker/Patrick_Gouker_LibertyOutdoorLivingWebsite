@@ -1,0 +1,182 @@
+<!--
+ The DOCTYPE Line tells the browser "this is a modern HTML5 page." 
+ It is not a tag that shows anything. Without it, the browser may guess and draw the page the old fashioned way.
+ -->
+<!doctype html>
+<!--
+    A tag is a label in angle brackets that tells the browser what something is. The HTML tag is the big box that holds the whole page. Lang="en" is an attribute (extra info inside the tag) that says the page is in English, which helps readers pronounce words correctly.
+    -->
+<html lang="en">
+  <!--
+      The head is the "behind the scenes" part of the page. Nothing in here shows up on the page itself. It holds settings, the tab title, and the link to our CSS file.
+      -->
+  <head>
+    <!--
+        meta means "information about the page." charset="UTF-8" tells the browser which alphabet to use, so letters, symbols like the copyright sign, and emojis display correctly instead of strange boxes.   
+        -->
+    <meta charset="UTF-8" />
+    <!--
+          The viewport is the visible area of the screen. This line tell phones: "make the page as wide as your screen and do not zoom out." Without it, phones show a tiny, shrunk-down desktop page.
+          -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+            The title is the text on the browser tab and in bookmarks. It does NOT appear on the page itself. The opening tag (<title>) starts it, and the closing tag (</title) ends it. 
+            -->
+    <title>About | Liberty Outdoor Living</title>
+    <!--
+              link connects another file to this page. rel="stylesheet" says "this file is a stylesheet" meaning CSS (the file that holds colors, sizes and layout). href="style.css" is the file's name. Because it has no folder in front, the browser looks right next to this HTML file.
+              -->
+    <link rel="stylesheet" href="styles.css" />
+    <!--
+    <style>
+      *{
+        INTERNAL STYLESHEET     
+      }
+    </style>
+    -->
+  </head>
+  <!-- END of the head information. Everything after this is the visible page. -->
+  <!--
+    The body holds everything the visitor actually SEES: word, pictures, links and forms. Only one body per page.
+    -->
+  <body>
+    <!--
+      header is a semantic tag. Semantic means "the tag name describes what it holds or the meaning/intent." header holds the top part of the page: the logo and the menu.
+      class="site-header" is a name tag we invent so CSS can find this exact box and style it.
+      -->
+
+    <!-- INLINE STYLING: <header style="color: red";></header>-->
+    <header class="site-header">
+      <!--
+        the a tag (short for "anchor") makes a link, something you click to go somewhere. href is the address it goes to; here it is our Home page file. The words between the tags are what the visitor clicks. class="logo" lets CSS make it look like a logo.
+        -->
+      <a href="index.html" class="logo">Liberty Outdoor Living</a>
+      <!--
+          nav stands for navigation. It is a semantic tag that tells the browser and screen readers "this is the main menu of the site."
+          -->
+      <nav>
+        <!--
+            ul means "unordered list," a list with bullet points where the order does not matter. Menus are really just a list of links, so we use ul. CSS will later hide the bullets and lay the links side by side. 
+            -->
+        <ul class="nav-links">
+          <!-- 
+              li means "list item," one bullet in the list. Every li must live inside a ul(or ol). Inside this li is a link to index.html. class="active" marks the page we are on right now, so CSS can highlight it. 
+              -->
+          <li><a href="index.html">Home</a></li>
+          <!-- Another list item holding a link to about.html. We have not built that page yet. -->
+          <li><a href="about.html" class="active">About</a></li>
+          <!-- Another list item holding a link to contact.html. -->
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <!-- End of unordered list. -->
+      </nav>
+      <!-- End of navigation menu. -->
+    </header>
+    <!-- End of top section of the page. -->
+
+    <!--
+    Main holds the main content of THIS page, the part that is different from page to page. The header and footer repeat on every page; main does not. Use only one main per page.
+    -->
+    <main>
+      <!--
+      Reuse the green gradient banner on the site's other pages.
+      -->
+      <section class="page-banner">
+        <!--
+        h1 is the biggest, most important heading. There are six heading sizes, h1 down to h6. Use one h1 per page; search engines and screen readers use it to learn what the page is about.
+        -->
+        <h1>About Us</h1>
+        <!--
+        A paragraph is exactly what is means, can be multiple lines of text like a paragraph in a word document.
+        -->
+        <p>Meet the team behind Liberty Outdoor Living.</p>
+      </section>
+      <!-- End of the banner. -->
+
+      <!--
+      A new section. class="content" is a name tag we will reuse on every page for normal content area, so they all get the same width and spacing from ONE CSS rule. 
+      -->
+      <section class="content">
+        <!-- Use article for a story that makes sense on its own. -->
+        <article>
+          <!-- h2 is a second level heading, a sub-title under h1. It shows a little smaller. -->
+          <h2>Our Story</h2>
+          <!-- A normal paragraph of text. -->
+          <p>
+            After 20 years in the military, our founder turned a love for
+            backyard projects into a family business.
+          </p>
+
+          <!-- Keep image and its caption together in a figure. -->
+          <figure>
+            <!-- Set source (src) to the image path. Use the alt to convey what the image shows to someone who cannot see it. -->
+            <img
+              src="https://picsum.photos/id/999/4000/2667"
+              alt="Pear and almond pie"
+            />
+            <!-- The caption under the picture. -->
+            <figcaption>Handmade Pear and Almond pie</figcaption>
+          </figure>
+          <!-- END of the figure. -->
+          <!-- A button with type="button" won't submit a form. Will add click action later.-->
+          <button type="button" class="btn">Call Us Today</button>
+        </article>
+        <!-- END of the article.-->
+      </section>
+      <!-- END of this section-->
+
+      <!-- A section for the price table -->
+      <section class="price-content">
+        <h2>Price Guide</h2>
+        <!-- table makes rows and columns. Use it for data, not layout. -->
+        <table class="price-table">
+          <!-- caption is the table's title -->
+          <caption>
+            Starting Prices
+          </caption>
+          <!-- table head (thead) holds the heading row. table row (tr) is a row. cell heading (th) -->
+          <thead>
+            <tr>
+              <!-- tr is one row -->
+              <th>Packages</th>
+              <!-- A th identifies a header cell for the data below it-->
+              <th>Price</th>
+              <!-- The header labels the second column-->
+            </tr>
+            <!-- END of the heading row -->
+          </thead>
+          <!-- END of the table head -->
+          <!-- tbody holds the data rows -->
+          <tbody>
+            <!-- Row 1. -->
+            <tr>
+              <!-- a td (table data) holds a data value. This one names the package. -->
+              <td>Patio Starter</td>
+              <!-- The price cell -->
+              <td>$899</td>
+            </tr>
+            <!-- END of row 1. -->
+            <!-- Row 2.-->
+            <tr>
+              <!-- The package cell -->
+              <td>Shade Package</td>
+              <!-- The price cell -->
+              <td>$2,499</td>
+            </tr>
+            <!-- END of row 2 -->
+          </tbody>
+          <!-- END of the table body -->
+        </table>
+        <!-- END of the table. -->
+      </section>
+      <!-- END of the price section -->
+    </main>
+    <!-- END of the main content -->
+    <!-- The same footer as every page -->
+    <footer class="site-footer">
+      <!-- &copy; shows the copyright symbol. -->
+      <p>&copy; 2026 Liberty Outdoor Living. A veteran-owned business</p>
+    </footer>
+    <!-- END of the footer. -->
+  </body>
+</html>
